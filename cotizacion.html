@@ -86,9 +86,16 @@
         <p class="error" id="error-nombre" hidden>Escribe tu nombre.</p>
       </div>
 
+      <div class="campo">
+        <label for="telefono">¿Cuál es tu número de WhatsApp?</label>
+        <p class="ayuda" id="ayuda-telefono">Con lada, para que Lola te pueda contestar.</p>
+        <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" pattern="[^0-9]*([0-9][^0-9]*){10,15}" data-mensaje="WhatsApp" aria-describedby="ayuda-telefono error-telefono" required>
+        <p class="error" id="error-telefono" hidden>Escribe tu número con lada, por ejemplo 664 000 0000.</p>
+      </div>
+
       <a class="boton" id="enviar" href="https://wa.me/" target="_blank" rel="noopener">Continuar en WhatsApp</a>
       <button type="submit" hidden></button>
-      <p class="ayuda">Este sitio no guarda tus datos. Tu mensaje solo se envía cuando presionas enviar en WhatsApp.</p>
+      <p class="ayuda">Al continuar, guardamos tus respuestas para preparar tu cotización. Solo las usa el equipo de Lola's.</p>
     </form>
 
     <div id="listo" role="status" hidden>

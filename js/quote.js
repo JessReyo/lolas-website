@@ -2,6 +2,10 @@
 // 52 is Mexico. If a test message does not reach Lola, check the country code first.
 const WHATSAPP = '523312369498';
 
+// Web address of the script that saves each quote in Lola's Google Sheet (it ends in /exec).
+// While it is empty, nothing is saved and the quote only goes to WhatsApp.
+const HOJA = '';
+
 const form = document.getElementById('formulario');
 const boton = document.getElementById('enviar');
 const listo = document.getElementById('listo');
@@ -64,6 +68,19 @@ function revisar(c) {
   return bien;
 }
 
+// Save the answers in the Google Sheet, in Spanish. The same answers are not saved twice.
+// If saving fails, the visitor still has the WhatsApp message.
+let ultimo = '';
+function guardarEnHoja() {
+  const datos = Object.fromEntries(campos.map(c => [c.name,
+    c.tagName === 'SELECT' ? c.selectedOptions[0].dataset.es || c.selectedOptions[0].text : c.value.trim()]));
+  datos.idioma = idioma === 'en-US' ? 'Inglés' : 'Español';
+  const cuerpo = JSON.stringify(datos);
+  if (!HOJA || cuerpo === ultimo) return;
+  ultimo = cuerpo;
+  fetch(HOJA, { method: 'POST', mode: 'no-cors', keepalive: true, body: cuerpo }).catch(() => { ultimo = ''; });
+}
+
 form.addEventListener('input', e => {
   if (e.target.getAttribute('aria-invalid') === 'true') revisar(e.target);
   listo.hidden = true;
@@ -78,6 +95,7 @@ boton.addEventListener('click', e => {
     return;
   }
   actualizar();
+  guardarEnHoja();
   listo.hidden = false;
 });
 

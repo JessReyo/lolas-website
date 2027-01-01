@@ -22,19 +22,19 @@
     <h1>Get a quote</h1>
     <p class="intro">Tell us about your event. At the end, WhatsApp opens with your message already written.</p>
 
-    <!-- data-mensaje is the word that goes before each answer in the WhatsApp message -->
+    <!-- data-es is the name that Lola sees in the Google Sheet. data-mensaje is the word that goes before each answer in the WhatsApp message -->
     <form id="formulario" data-saludo="Hi Lola, I would like a quote for my event." novalidate>
 
       <div class="campo">
         <label for="paquete">Which package do you like?</label>
         <select id="paquete" name="paquete" data-mensaje="Package" aria-describedby="error-paquete" required>
           <option value="">Choose one</option>
-          <option value="candy-bar">Candy Bar</option>
-          <option value="brunch">Brunch</option>
-          <option value="taquiza">Taquiza (taco bar)</option>
-          <option value="comida-completa">Full event food</option>
-          <option value="comida-y-candy-bar">Full event food + Candy Bar</option>
-          <option value="no-se">I'm not sure yet</option>
+          <option value="candy-bar" data-es="Candy Bar">Candy Bar</option>
+          <option value="brunch" data-es="Brunch">Brunch</option>
+          <option value="taquiza" data-es="Taquiza">Taquiza (taco bar)</option>
+          <option value="comida-completa" data-es="Comida completa">Full event food</option>
+          <option value="comida-y-candy-bar" data-es="Comida completa + Candy Bar">Full event food + Candy Bar</option>
+          <option value="no-se" data-es="Aún no sé">I'm not sure yet</option>
         </select>
         <p class="error" id="error-paquete" hidden>Choose a package.</p>
       </div>
@@ -49,12 +49,12 @@
         <label for="evento">What are you celebrating?</label>
         <select id="evento" name="evento" data-mensaje="Event" aria-describedby="error-evento" required>
           <option value="">Choose one</option>
-          <option value="boda">Wedding</option>
-          <option value="cumple">Birthday</option>
-          <option value="baby">Baby shower</option>
-          <option value="brunch">Brunch</option>
-          <option value="empresa">Company event</option>
-          <option value="otro">Other</option>
+          <option value="boda" data-es="Boda">Wedding</option>
+          <option value="cumple" data-es="Cumpleaños">Birthday</option>
+          <option value="baby" data-es="Baby shower">Baby shower</option>
+          <option value="brunch" data-es="Brunch">Brunch</option>
+          <option value="empresa" data-es="Evento de empresa">Company event</option>
+          <option value="otro" data-es="Otro">Other</option>
         </select>
         <p class="error" id="error-evento" hidden>Choose the type of event.</p>
       </div>
@@ -86,9 +86,16 @@
         <p class="error" id="error-nombre" hidden>Write your name.</p>
       </div>
 
+      <div class="campo">
+        <label for="telefono">What is your WhatsApp number?</label>
+        <p class="ayuda" id="ayuda-telefono">With area code, so that Lola can reply to you.</p>
+        <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" pattern="[^0-9]*([0-9][^0-9]*){10,15}" data-mensaje="WhatsApp" aria-describedby="ayuda-telefono error-telefono" required>
+        <p class="error" id="error-telefono" hidden>Write your number with area code, for example 664 000 0000.</p>
+      </div>
+
       <a class="boton" id="enviar" href="https://wa.me/" target="_blank" rel="noopener">Continue on WhatsApp</a>
       <button type="submit" hidden></button>
-      <p class="ayuda">This site does not keep your details. Your message is only sent when you press send in WhatsApp.</p>
+      <p class="ayuda">When you continue, we save your answers to prepare your quote. Only the Lola's team uses them.</p>
     </form>
 
     <div id="listo" role="status" hidden>
