@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get a quote · Lola's</title>
+  <meta name="claude:search" content="Quote request form in English for Lola's, a food service for events. A visitor picks a package, event type, date, place and number of guests, and a button opens WhatsApp with the message written. Clean white page with pink details. A contact or booking request form.">
+  <meta name="description" content="Get a quote on WhatsApp for food or a Candy Bar at your event.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <!-- Top bar: name and language -->
+  <header class="barra">
+    <a class="nombre" href="index.html">Lola's</a>
+    <p class="idioma"><a href="../cotizacion.html" lang="es" hreflang="es">Español</a> <strong>English</strong></p>
+  </header>
+
+  <main class="cotizar">
+    <a class="volver" href="index.html#paquetes">← Back to the packages</a>
+    <h1>Get a quote</h1>
+    <p class="intro">Tell us about your event. At the end, WhatsApp opens with your message already written.</p>
+
+    <!-- data-mensaje is the word that goes before each answer in the WhatsApp message -->
+    <form id="formulario" data-saludo="Hi Lola, I would like a quote for my event." novalidate>
+
+      <div class="campo">
+        <label for="paquete">Which package do you like?</label>
+        <select id="paquete" name="paquete" data-mensaje="Package" aria-describedby="error-paquete" required>
+          <option value="">Choose one</option>
+          <option value="candy-bar">Candy Bar</option>
+          <option value="brunch">Brunch</option>
+          <option value="taquiza">Taquiza (taco bar)</option>
+          <option value="comida-completa">Full event food</option>
+          <option value="comida-y-candy-bar">Full event food + Candy Bar</option>
+          <option value="no-se">I'm not sure yet</option>
+        </select>
+        <p class="error" id="error-paquete" hidden>Choose a package.</p>
+      </div>
+
+      <div class="campo">
+        <label for="cambios">Anything to change or add? <span>(optional)</span></label>
+        <p class="ayuda" id="ayuda-cambios">For example: no nuts, more fruit, vegetarian options.</p>
+        <textarea id="cambios" name="cambios" rows="3" maxlength="500" data-mensaje="Changes" aria-describedby="ayuda-cambios"></textarea>
+      </div>
+
+      <div class="campo">
+        <label for="evento">What are you celebrating?</label>
+        <select id="evento" name="evento" data-mensaje="Event" aria-describedby="error-evento" required>
+          <option value="">Choose one</option>
+          <option value="boda">Wedding</option>
+          <option value="cumple">Birthday</option>
+          <option value="baby">Baby shower</option>
+          <option value="brunch">Brunch</option>
+          <option value="empresa">Company event</option>
+          <option value="otro">Other</option>
+        </select>
+        <p class="error" id="error-evento" hidden>Choose the type of event.</p>
+      </div>
+
+      <div class="campo">
+        <label for="fecha">What day is your event?</label>
+        <p class="ayuda" id="ayuda-fecha">If you are not sure yet, put an approximate date.</p>
+        <input id="fecha" name="fecha" data-mensaje="Date" type="date" aria-describedby="ayuda-fecha error-fecha" required>
+        <p class="error" id="error-fecha" hidden>Choose today or a later date.</p>
+      </div>
+
+      <div class="campo">
+        <label for="lugar">Where will it be?</label>
+        <p class="ayuda" id="ayuda-lugar">Neighborhood, venue or address. We serve Tijuana, Playas de Tijuana and Playas de Rosarito.</p>
+        <input id="lugar" name="lugar" data-mensaje="Place" type="text" maxlength="150" aria-describedby="ayuda-lugar error-lugar" required>
+        <p class="error" id="error-lugar" hidden>Write the place of the event.</p>
+      </div>
+
+      <div class="campo">
+        <label for="invitados">How many guests?</label>
+        <p class="ayuda" id="ayuda-invitados">An approximate number is fine.</p>
+        <input id="invitados" name="invitados" data-mensaje="Guests" type="number" min="1" step="1" inputmode="numeric" aria-describedby="ayuda-invitados error-invitados" required>
+        <p class="error" id="error-invitados" hidden>Write a number, for example 40.</p>
+      </div>
+
+      <div class="campo">
+        <label for="nombre">What is your name?</label>
+        <input id="nombre" name="nombre" type="text" maxlength="80" autocomplete="name" data-mensaje="Name" aria-describedby="error-nombre" required>
+        <p class="error" id="error-nombre" hidden>Write your name.</p>
+      </div>
+
+      <a class="boton" id="enviar" href="https://wa.me/" target="_blank" rel="noopener">Continue on WhatsApp</a>
+      <button type="submit" hidden></button>
+      <p class="ayuda">This site does not keep your details. Your message is only sent when you press send in WhatsApp.</p>
+    </form>
+
+    <div id="listo" role="status" hidden>
+      <h2>Your message is ready</h2>
+      <p>Press send in WhatsApp so that Lola gets it. This is what it says:</p>
+      <p id="mensaje"></p>
+    </div>
+  </main>
+
+  <script src="../js/quote.js"></script>
+</body>
+</html>
