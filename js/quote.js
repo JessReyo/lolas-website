@@ -103,3 +103,6 @@ boton.addEventListener('click', e => {
 form.addEventListener('submit', e => { e.preventDefault(); boton.click(); });
 
 actualizar();
+
+// The note about saving answers shows only when they are really saved
+document.getElementById('aviso').hidden = !HOJA;
